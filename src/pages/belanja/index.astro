@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteConfig } from "../../config/site";
+
+const { links, priceRange } = siteConfig;
+---
+<BaseLayout
+  title="Order Dasi Y2K, Goth, Cybersigilism & Nanami Kento — Shopee & TikTok Shop / Tokopedia | RVie Recrafted"
+  description={`Pilih marketplace resmi untuk order dasi hitam Y2K, goth, cybersigilism, grunge, dan punk (${priceRange.label}) atau edisi spesial Nanami Kento Tie (eksklusif Shopee) dari RVie Recrafted.`}
+>
+  <main class="shop-page">
+    <a class="back" href="/">← Kembali ke RVie Recrafted</a>
+    <p class="eyebrow">RVie RECRAFTED · {priceRange.label}</p>
+    <h1>Order koleksi<br /><em>dasi reworked.</em></h1>
+    <p class="intro">Pilih Shopee atau TikTok Shop / Tokopedia untuk koleksi dasi hitam (Eclipse, Broken, Bloom, Tether, Spider, Fracture). Khusus Nanami Kento Tie tersedia eksklusif di Shopee.</p>
+    <div class="choices">
+      <a class="choice shopee" href={links.shopee} target="_blank" rel="noopener noreferrer">
+        <span>SHOPEE · DASI HITAM REWORKED</span>
+        <b>ORDER ↗</b>
+      </a>
+      <a class="choice tiktok" href={links.tiktokShop} target="_blank" rel="noopener noreferrer">
+        <span>TIKTOK SHOP / TOKOPEDIA</span>
+        <b>ORDER ↗</b>
+      </a>
+      <a class="choice nanami" href={links.nanamiShopee} target="_blank" rel="noopener noreferrer">
+        <span>NANAMI KENTO TIE · EKSKLUSIF SHOPEE</span>
+        <b>ORDER ↗</b>
+      </a>
+    </div>
+    <div class="secondary">
+      <a href={links.whatsapp} target="_blank" rel="noopener noreferrer">Chat WhatsApp untuk stok &amp; info produk ↗</a>
+      <a href={links.tiktokProfile} target="_blank" rel="noopener noreferrer">Lihat video produk di TikTok @rvie.recrafted ↗</a>
+    </div>
+  </main>
+  <style>
+    :global(*){box-sizing:border-box}
+    :global(body){margin:0;background:#111;color:#f4f1eb;font-family:"DM Sans",system-ui,-apple-system,sans-serif}
+    :global(a){color:inherit;text-decoration:none}
+    .shop-page{min-height:100vh;padding:7vh 8%;display:flex;flex-direction:column;justify-content:center;max-width:860px;margin:auto}
+    .back{color:#c9c2b6;font-size:12px;margin-bottom:54px}
+    .eyebrow{font-size:10px;letter-spacing:.2em;color:#d4af6e;margin:0}
+    h1{font:clamp(46px,8vw,82px)/.98 "Italiana",Georgia,serif;margin:20px 0;font-weight:400}
+    h1 em{color:#aaa69f;font-weight:400;font-style:italic}
+    .intro{font-size:14px;color:#c5c0b8;line-height:1.8;max-width:520px;margin:0 0 32px}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .choice{padding:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.1em;transition:transform .2s,background .2s}
+    .choice:hover{transform:translateY(-2px)}
+    .shopee{background:#ee4d2d;color:#fff}
+    .shopee:hover{background:#ff5d3d}
+    .tiktok{background:#d4af6e;color:#111}
+    .tiktok:hover{background:#e3c58f}
+    .nanami{grid-column:1 / -1;background:transparent;color:#f4f1eb;border:1px solid #d4af6e}
+    .nanami:hover{background:#d4af6e;color:#111}
+    .choice b{font-size:10px;letter-spacing:.12em;white-space:nowrap}
+    .secondary{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;font-size:12px;color:#b7b4ae}
+    .secondary a{border-bottom:1px solid #444;padding-bottom:4px}
+    .secondary a:hover{color:#fff;border-color:#fff}
+    @media(max-width:560px){.shop-page{padding:30px 7%}.back{margin-bottom:40px}.choices{grid-template-columns:1fr}.choice{padding:18px}}
+  </style>
+</BaseLayout>

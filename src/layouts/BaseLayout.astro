@@ -1,0 +1,117 @@
+---
+import { siteConfig } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+  ogImage?: string;
+  preloadLogo?: boolean;
+  preloadBanner?: boolean;
+  extraSchema?: Record<string, unknown>[];
+}
+
+const {
+  title = siteConfig.defaultTitle,
+  description = siteConfig.defaultDescription,
+  keywords = siteConfig.keywords,
+  ogImage = "/images/banner-desktop.webp",
+  preloadLogo = false,
+  preloadBanner = false,
+  extraSchema = [],
+} = Astro.props;
+
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : undefined;
+const ogImageURL = Astro.site ? new URL(ogImage, Astro.site).toString() : ogImage;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Brand",
+      name: siteConfig.brandName,
+      description,
+      slogan: "Redefine your style. Wear your identity.",
+      sameAs: [siteConfig.links.tiktokProfile],
+      knowsAbout: [
+        "dasi y2k",
+        "dasi goth",
+        "dasi gothic",
+        "dasi cybersigilism",
+        "dasi streetwear",
+        "dasi reworked",
+        "dasi rantai",
+        "dasi punk",
+        "dasi grunge",
+        "dasi opium",
+        "aksesoris fashion alternatif",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: siteConfig.brandName,
+      inLanguage: "id-ID",
+      description,
+      ...(canonicalURL ? { url: Astro.site?.toString() } : {}),
+    },
+    ...extraSchema,
+  ],
+};
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(", ")} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="RVie Recrafted" />
+    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:alt" content="Koleksi dasi Y2K goth cybersigilism streetwear RVie Recrafted" />
+    {canonicalURL && <meta property="og:url" content={canonicalURL} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    {preloadLogo && <link rel="preload" as="image" href="/images/logo.webp" fetchpriority="high" />}
+    {preloadBanner && (
+      <>
+        <link rel="preload" as="image" href="/images/banner-desktop.webp" media="(min-width: 781px)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/images/banner-mobile.webp" media="(max-width: 780px)" fetchpriority="high" />
+      </>
+    )}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap"
+      />
+    </noscript>
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

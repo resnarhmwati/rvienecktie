@@ -1,0 +1,13 @@
+Optimized images currently used by the website (all WebP):
+- logo.webp — Header logo (258x120)
+- banner-desktop.webp — Hero banner desktop (1440x810)
+- banner-mobile.webp — Hero banner mobile cropped (800x682)
+- nanami_kento.webp — Nanami Kento Tie (1080x1080, khusus Shopee)
+- eclipse.webp — Eclipse (1080x1080)
+- model-02.webp — Broken (1254x1254)
+- model-03.webp — Bloom (1254x1254)
+- model-04.webp — Tether (1254x1254)
+- newtie.webp — Spider (1254x1254)
+- fracture.webp — Fracture (1080x1080)
+
+Raw source files (banner.png, eclipse.jpeg, fracture.jpeg, nanami_kento.jpeg) are safely backed up in _original-images/ so dist/ stays lightweight.
